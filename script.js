@@ -1,3 +1,4 @@
+
 /*jslint browser:true */
 /*jslint plusplus: true */
 /*global document: false */
@@ -54,10 +55,29 @@ function createImageBase(src, alt, fonctionOnClic) {
 
 
 // hot implement
+function createTextImage(text){
+   "use strict";
+   var canvas, ctx, image;
+   image = document.createElement("img");
+   canvas = document.createElement("canvas");
+   canvas.height=100;
+   canvas.width=100;
+   ctx = canvas.getContext('2d');
+   ctx.fillStyle = '#f90';
+   ctx.fillRect(0, 0, canvas.width, canvas.height);
+   ctx.fillStyle = '#fff';
+   ctx.font = '10px sans-serif';
+   ctx.fillText(text, 10, canvas.height / 2 - 15);
+   image.src = canvas.toDataURL();
+   return image;
+}
+
+
 function addKeyboardEntry(text){
    "use strict";
-   var image = document.getElementById("phrase").lastChild;
-   image.dataset.ecrit = image.dataset.ecrit + text;
+   var image = createTextImage(text);
+   document.getElementById("phrase").appendChild(image);
+   image.dataset.ecrit =  text;
 }
 
 function showKeyboard(){
