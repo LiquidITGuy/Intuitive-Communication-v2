@@ -52,6 +52,23 @@ function createImageBase(src, alt, fonctionOnClic) {
    return image;
 }
 
+
+// hot implement
+function addKeyboardEntry(text){
+   "use strict";
+   var image = document.getElementById("phrase").lastChild;
+   image.dataset.ecrit = image.dataset.ecrit + text;
+}
+
+function showKeyboard(){
+   "use strict";
+   var text = prompt("Entrez la suite de votre phrase", "Votre texte");
+   if(text !== null){
+      addKeyboardEntry(" " + text);
+   }
+}
+
+
 /**
 *@brief ajoute l'image a une div après avoir vérifié qu'elle n'existait pas déjà si nécéssaire
 *@param[in] : image : image à ajouter à la div
@@ -302,6 +319,7 @@ function addEventForId(id, event, fonction) {
    "use strict";
    var object;
    object = document.getElementById(id);
+   addEvent(object, event, fonction);
 }
 
 //@brief Vide un element HTML de tous ses fils depuis un id
@@ -367,7 +385,7 @@ function bindEvents() {
    addEventForId("back", "click", retourMot);
    addEventForId("listenee", "click", listen);
    addEventForId("initialize", "click", initializePage);
-   addEventForId("keyboard", "click", notImplementedYet);
+   addEventForId("keyboard", "click", showKeyboard);
    addEventForId("info", "click", notImplementedYet);
    addEventForId("font", "click", closePhrase);
    addEventForId("popup", "click", closePhrase);
@@ -382,6 +400,8 @@ function initializePage() {
    viderConteneur(divPicto);
    viderConteneur(divPhrase);
 }
+
+
 
 // Initialisation complete 
 addEvent(window, "load", initializePage);
