@@ -194,7 +194,7 @@ function makeSuite(noMot, images, suites) {
 function initializeModele(mots) {
    "use strict";
    var i, images, noMot, node, suites, baseTest;
-   baseTest = "http://ressources.intuitivecommunication.fr/";
+   baseTest = "http://178.33.251.176/ic-server/";
    images = [];
    noMot = 0;
    for (i = 0; i < mots.childNodes.length; i++) {
@@ -355,7 +355,7 @@ function initializeSID() {
 //@brief initialise toutes les variables
 function initializeVariable() {
    "use strict";
-   base = "http://prod.server.intuitivecommunication.fr/";
+   base = "http://178.33.251.176/ic-server/";
    xhr = new XMLHttpRequest();
    divPhrase = "phrase";
    divPicto = "picto";
