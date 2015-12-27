@@ -239,7 +239,7 @@ function initializeModele(mots) {
       if (node.nodeName !== "#text" && node.attributes !== null) {
          images[noMot] = [];
          images[noMot].id = node.getElementsByTagName('i')[0].firstChild.nodeValue;
-         images[noMot].image = baseTest + "img/" + node.getElementsByTagName('im')[0].firstChild.nodeValue + ".jpg";
+         images[noMot].image = baseTest + "img/" + node.getElementsByTagName('im')[0].firstChild.nodeValue + ".png";
          images[noMot].nom = node.getElementsByTagName('n')[0].firstChild.nodeValue;
          images[noMot].ecriture = node.getElementsByTagName('e')[0].firstChild.nodeValue;
          images[noMot].suite = '0';
