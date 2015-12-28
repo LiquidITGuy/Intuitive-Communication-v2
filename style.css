@@ -1,7 +1,7 @@
 body{
 	background-color:#5f7c8a;
 	min-width:700px;
-    margin:0;
+	margin:0;
 }
 
 #picto{
@@ -10,17 +10,17 @@ body{
 	overflow-x:auto; 
 	overflow-y:hidden; 
 	min-width:500px;
-    padding:20px;
-    background-color:#363f45;
-    box-shadow:0 2px 6px rgba(0,0,0,0.2);
-    white-space: nowrap;
+	padding:20px;
+	background-color:#363f45;
+	box-shadow:0 2px 6px rgba(0,0,0,0.2);
+	white-space: nowrap;
 	height:150px;
 }
 
 #picto .picto {
 	margin-right:10px;
-    width:100px;
-    background-color:#4caf50;
+	width:100px;
+	background-color:#7696AB;
 	cursor:pointer;
 	display:inline-block;
 	vertical-align:middle;
@@ -42,7 +42,7 @@ body{
 #phrase img:first-child{
 	margin-top:-10px !important;
 	padding:10px 10px !important;
-    border: none !important;
+	border: none !important;
 }
 
 img{
