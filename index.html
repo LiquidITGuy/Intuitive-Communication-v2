@@ -4,6 +4,7 @@
 	<head>
 		<meta http-equiv="content-type" content="text/html; charset=utf-8" />
 		<link rel="stylesheet" type="text/css" href="style.css"/>
+		<link rel="stylesheet" href="style-add-form.css">
         	<link rel="icon" href="favicon.ico" />
         	<script src="script.js"></script>
             <script src="tts2.js"></script>
@@ -17,8 +18,24 @@
 			<img id="listenee" src="img/play.png" alt="listen"></img>
 			<img id="initialize" src="img/refresh.png" alt="initialize"></img>
 			<img id="keyboard" src="img/keyboard.png" alt="keyboard"></img>
+			<img id="showAddFormPicto" src="img/showAddFormPicto.png" alt="showAddFormPicto"></img>
+			<img id="hideAddFormPicto" src="img/hideAddFormPicto.png" alt="hideAddFormPicto"></img>
 			<img id="info" src="img/info.png" alt="info"></img>
 		</div>
+
+		 <div class="AddFormPicto" id="AddFormPicto">
+		  <h1>Ajouter un nouveau pictogramme</h1>
+		  <form method="post" action="../ic-server/addFormPicto.php">
+			<p><input type="text" name="image_mot" value="" placeholder="path du mot : img/[cat]/[mot]"></p>
+			<p><input type="text" name="id_theme" value="" placeholder="identifiant du thème"></p>
+			<p><input type="text" name="id_langue" value="" placeholder="identifiant de la langue : Fr(1)/En(2)"></p>
+			<p><input type="text" name="nom_mot" value="" placeholder="nom du mot"></p>
+			 <p><input type="text" name="ecriture_mot" value="" placeholder="écriture du mot"></p>
+			<p><input type="text" name="pronom_perso" value="" placeholder="prenom personnel : Je(1)/Tu(2)"></p>
+			<p class="submit"><input type="submit" name="commit" value="Insérer le pictogramme"></p>
+		  </form>
+		</div>
+
 		<span id="contentOfText"></span>
         <div id="font" class="cache">
             <div id="popup">

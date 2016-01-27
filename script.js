@@ -1,3 +1,9 @@
+/********************************************************************
+* Module : 
+* Description : 
+* Date :  
+* Auteur : Intuitive Communication
+*********************************************************************/
 
 /*jslint browser:true */
 /*jslint plusplus: true */
@@ -232,6 +238,9 @@ function initializeModele(mots) {
    "use strict";
    var i, images, noMot, node, suites, baseTest;
    baseTest = "http://178.33.251.176/ic-server/";
+	//Ne pas supprimer lien de test en local damien
+   //baseTest = "http://localhost:81/ic-server/";
+	
    images = [];
    noMot = 0;
    for (i = 0; i < mots.childNodes.length; i++) {
@@ -394,10 +403,25 @@ function initializeSID() {
 function initializeVariable() {
    "use strict";
    base = "http://178.33.251.176/ic-server/";
+	//Ne pas supprimer lien de test en local damien
+   //base = "http://localhost:81/ic-server/"	
    xhr = new XMLHttpRequest();
    divPhrase = "phrase";
    divPicto = "picto";
 }
+
+
+//brief cache un élément de la page
+function hideAddFormPicto()
+{
+	document.getElementById('AddFormPicto').style.display = 'none';
+}
+
+function showAddFormPicto()
+{
+	document.getElementById('AddFormPicto').style.display = 'inherit';
+}
+
 
 //@brief binde les évenements
 function bindEvents() {
@@ -406,6 +430,8 @@ function bindEvents() {
    addEventForId("listenee", "click", listen);
    addEventForId("initialize", "click", initializePage);
    addEventForId("keyboard", "click", showKeyboard);
+   addEventForId("showAddFormPicto", "click", showAddFormPicto);
+   addEventForId("hideAddFormPicto", "click", hideAddFormPicto);
    addEventForId("info", "click", notImplementedYet);
    addEventForId("font", "click", closePhrase);
    addEventForId("popup", "click", closePhrase);
@@ -414,6 +440,7 @@ function bindEvents() {
 //@brief Initialise la page
 function initializePage() {
    "use strict";
+   hideAddFormPicto();
    bindEvents();
    initializeVariable();
    initializeSID();
