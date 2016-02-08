@@ -414,12 +414,12 @@ function initializeVariable() {
 //brief cache un élément de la page
 function hideAddFormPicto()
 {
-	document.getElementById('AddFormPicto').style.display = 'none';
+	document.getElementById('AddFormPicto').className = 'cache';
 }
 
 function showAddFormPicto()
 {
-	document.getElementById('AddFormPicto').style.display = 'inherit';
+	document.getElementById('AddFormPicto').className = 'AddFormPicto';
 }
 
 
