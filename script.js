@@ -1,10 +1,3 @@
-/********************************************************************
-* Module : 
-* Description : 
-* Date :  
-* Auteur : Intuitive Communication
-*********************************************************************/
-
 /*jslint browser:true */
 /*jslint plusplus: true */
 /*global document: false */
@@ -25,93 +18,81 @@ function loginFunction() {
    xhr.send(null);
 }
 
-//@brief vérifie si l'utilisateur est connecté
-function isLogged() {
+function isUserLogged() {
    "use strict";
    return ((localStorage.sid !== null && localStorage.sid !== undefined));
 }
 
-//@brief teste si une image existe déjà avec le alt dans une div
-//@param[in]: texte : contenu du alt de l'image
-//@param[in]: nomDiv : nom de la div contenant les images sur la page
-//@return : bool indiquant si l'image est non présente (true = image absente)
-function imageNonPresente(contenuAlt, nomDiv) {
+function isImageNewInDiv(altContent, divName) {
    "use strict";
-   var enfantsDivTestee, nbElements, i;
-   enfantsDivTestee = document.getElementById(nomDiv).children;
-   nbElements = enfantsDivTestee.length;
+   var childrenOfDiv, nbElements, i;
+   childrenOfDiv = document.getElementById(divName).children;
+   nbElements = childrenOfDiv.length;
    for (i = 0; i < nbElements; i++) {
-      if (contenuAlt === enfantsDivTestee[i].alt) {
+      if (altContent === childrenOfDiv[i].alt) {
          return false;
       }
    }
    return true;
 }
 
-//@brief créé une image et l'initialise
-//@return : image au format element html
-function createImageBase(src, alt, fonctionOnClic) {
+function createSimpleImage(src, alt, onClickFunction) {
    "use strict";
    var image = document.createElement('img');
    image.src = src;
    image.alt = alt;
-   image.onclick = fonctionOnClic;
+   image.onclick = onClickFunction;
    return image;
 }
 
-
-// hot implement
-function createTextImage(text){
-   "use strict";
+function createCanvaForFreeTypedText(text) {
    var canvas, ctx, image;
-   image = document.createElement("img");
    canvas = document.createElement("canvas");
-   canvas.height=100;
-   canvas.width=100;
+   canvas.height = 100;
+   canvas.width = 100;
    ctx = canvas.getContext('2d');
    ctx.fillStyle = '#f90';
    ctx.fillRect(0, 0, canvas.width, canvas.height);
    ctx.fillStyle = '#fff';
    ctx.font = '10px sans-serif';
    ctx.fillText(text, 10, canvas.height / 2 - 15);
-   image.src = canvas.toDataURL();
+   return canvas;
+}
+
+function createFreeTypedTextImage(text) {
+   "use strict";
+   var canva, image;
+   image = document.createElement("img");
+   canva = createCanvaForFreeTypedText(text);
+   image.src = canva.toDataURL();
    return image;
 }
 
-
-function addKeyboardEntry(text){
+function addFreeTypedTextEntry(text) {
    "use strict";
-   var image = createTextImage(text);
+   var image = createFreeTypedTextImage(text);
    document.getElementById("phrase").appendChild(image);
-   image.dataset.ecrit =  text;
+   image.dataset.ecrit = text;
 }
 
-function showKeyboard(){
+function showFreeTypingArea() {
    "use strict";
-   var text = prompt("Entrez la suite de votre phrase", "Votre texte");
-   if(text !== null){
-      addKeyboardEntry(" " + text);
+   var text = prompt("Entrez la suite de votre phrase", "");
+   if (text !== null) {
+      addFreeTypedTextEntry(" " + text);
    }
 }
 
-
-/**
-*@brief ajoute l'image a une div après avoir vérifié qu'elle n'existait pas déjà si nécéssaire
-*@param[in] : image : image à ajouter à la div
-*@param[in] : nomDiv :div dans laquelle on souhaite ajouter l'image
-*@param[in] : testerExistance : boolean indiquant si on insere l'image dans la div si elle y est déjà présente
-*@return : boolean indiquant si l'insertion à eu lieu ou l'image
-**/
-function ajoutImageDiv(image, nomDiv, testerExistance) {
+function addImageIntoDiv(image, divName, insertIfAlreadyIncludedInDestination) {
    "use strict";
-   var inserer, div, theDiv;
-   inserer = true;
-   div = document.getElementById(nomDiv);
-   if (testerExistance) {
-      inserer = imageNonPresente(image.alt, nomDiv);
+   var hasToInsert, div, theDiv;
+   hasToInsert = true;
+   div = document.getElementById(divName);
+   if (insertIfAlreadyIncludedInDestination) {
+      hasToInsert = isImageNewInDiv(image.alt, divName);
    }
-   if (inserer) {
-      if (nomDiv !== "phrase") {
+   if (hasToInsert) {
+      if (divName !== "phrase") {
          theDiv = document.createElement("span");
          theDiv.appendChild(image);
          theDiv.className = "picto";
@@ -119,28 +100,14 @@ function ajoutImageDiv(image, nomDiv, testerExistance) {
       }
       div.appendChild(image);
    }
-   if (!inserer) {
-      return inserer;
-   }
    return image;
 }
 
-
-/**
-*@brief créé l'image et la met dans la div
-*@param[in] : src : adresse de l'image
-*@param[in] : alt : texte de remplacement de l'image
-*@param[in] : classe :  style à appliquer à l'image (classe)
-*@param[in] : fonction: fonction à attribuer au clic sur l'image
-*@param[in] : nomDiv :div dans laquelle on souhaite ajouter l'image
-*@param[in] : testerExistance : boolean indiquant si on insere l'image dans la div si elle y est déjà présente
-*@return : boolean indiquant si l'insertion à eu lieu
-**/
-function creerImageComplet(src, alt, fonction, nomDiv, testerExistance) {
+function createFullImage(imageSrc, imageAlt, functionOnClic, containerDivName, insertIfAlreadyIncludedInDestination) {
    "use strict";
    var image, theDiv;
-   image = createImageBase(src, alt, fonction);
-   return ajoutImageDiv(image,  nomDiv, testerExistance);
+   image = createSimpleImage(imageSrc, imageAlt, functionOnClic);
+   return addImageIntoDiv(image, containerDivName, insertIfAlreadyIncludedInDestination);
 }
 
 /*
@@ -156,13 +123,7 @@ function localisationKO(options) {
 }
 */
 
-/**
-*@brief Mise a jour du contenu grace au xhr
-*@param[in] : mot : categories suivant le mot
-*@param[in] : text : mot précédant le mot actuel
-*@TODO : donner le mot actuel pour enregistrement en bdd
-**/
-function majContenu(mot, text) {
+function updateContent(nextCategories, lastWord) {
    "use strict";
 	// cf : initialisation qui defini le xhr
 /*    if (navigator.geolocation) {
@@ -170,9 +131,8 @@ function majContenu(mot, text) {
     } else {
         //x.innerHTML = "Geolocation is not supported by this browser.";
 */
-   xhr.open('GET', base + 'light.php?cat=' + mot + '&PHPSESSID=' + sessionid + '&sid=' + sid + '&motPrec=' + text + '&pers=' + document.getElementById("phrase").children[0].dataset.id, true);
+   xhr.open('GET', base + 'light.php?cat=' + nextCategories + '&PHPSESSID=' + sessionid + '&sid=' + sid + '&motPrec=' + lastWord + '&pers=' + document.getElementById("phrase").children[0].dataset.id, true);
 	xhr.send(null);
-
     //}
 }
 
@@ -182,10 +142,10 @@ function majContenu(mot, text) {
 **/
 function selectionnePicto(o) {
    "use strict";
-   ajoutImageDiv(o, divPhrase, false);
+   addImageIntoDiv(o, divPhrase, false);
    o.onclick = function () { retourMot(); };
-   viderConteneur(divPicto);
-   majContenu(o.dataset.suite, o.dataset.id);
+   childrenRemover(divPicto);
+   updateContent(o.dataset.suite, o.dataset.id);
 }
 
 /**
@@ -196,7 +156,7 @@ function initializeImages(tableau) {
    "use strict";
    var  existant, i, conteneur, image, fonction;
    fonction = function () { selectionnePicto(this); };
-   image = creerImageComplet(tableau.image, tableau.id, fonction, divPicto, true);
+   image = createFullImage(tableau.image, tableau.id, fonction, divPicto, true);
    //hotfix a corriger
    image.dataset.ecrit = tableau.ecriture;
    image = image.firstChild;
@@ -220,7 +180,6 @@ function affiche(phrase) {
    conteneur.className = "visible";
 
 }
-
 
 function makeSuite(noMot, images, suites) {
    "use strict";
@@ -310,56 +269,50 @@ function getAddedText() {
    return "";
 }
 
-//@brief réucpère la phrase séléctionnée
-function getPhraseALire() {
+function getSentenceToRead() {
    "use strict";
-   var phrase, i, nbElem, listO;
-   phrase = "";
+   var sentence, i, nbElem, listO;
+   sentence = "";
    listO = document.getElementById(divPhrase).children;
    nbElem = listO.length;
    for (i = 0; i < nbElem; i++) {
-      phrase += listO[i].dataset.ecrit + " ";
+      sentence += listO[i].dataset.ecrit + " ";
    }
-   phrase += getAddedText();
-   return phrase;
+   sentence += getAddedText();
+   return sentence;
 }
 
-//@brief lis la phrase et l'affiche
-function listen() {
+function readSentence() {
    "use strict";
-   var phrase;
-   phrase = getPhraseALire();
-   responsiveVoice.speak(phrase);
-   affiche(phrase);
+   var sentence;
+   sentence = getSentenceToRead();
+   responsiveVoice.speak(sentence);
+   affiche(sentence);
 }
 
-//@brief ajoute un evenement à un objet
 function addEvent(obj, event, fct) {
    "use strict";
-   if (obj.attachEvent) { //Est-ce IE ?
-      obj.attachEvent("on" + event, fct); //Ne pas oublier le "on"
+   if (obj.attachEvent) { // for IE
+      obj.attachEvent("on" + event, fct);
    } else {
       obj.addEventListener(event, fct, true);
    }
 }
 
-//@brief ajoute un evenement à un objet via son id
-function addEventForId(id, event, fonction) {
+function addEventForId(id, event, fct) {
    "use strict";
    var object;
    object = document.getElementById(id);
-   addEvent(object, event, fonction);
+   addEvent(object, event, fct);
 }
 
-//@brief Vide un element HTML de tous ses fils depuis un id
-//@return : nombre d'élements supprimés
-function viderConteneur(nomDiv) {
+function childrenRemover(idDivName) {
    "use strict";
-   var conteneur, nbElem;
+   var container, nbElem;
    nbElem = 0;
-   conteneur = document.getElementById(nomDiv);
-   while (conteneur.firstChild) {
-      conteneur.removeChild(conteneur.firstChild);
+   container = document.getElementById(idDivName);
+   while (container.firstChild) {
+      container.removeChild(container.firstChild);
       nbElem++;
    }
    return nbElem;
@@ -378,7 +331,7 @@ function initializeSID() {
       if (xmlhttp2.readyState === 4 && xmlhttp2.status === 200) {
          sessionid = xmlhttp2.responseText;
          localStorage.sessionid = sessionid;
-         if (!isLogged()) {
+         if (!isUserLogged()) {
             var xmlhttp;
             xmlhttp = new XMLHttpRequest();
             xmlhttp.onreadystatechange = function () {
@@ -399,37 +352,30 @@ function initializeSID() {
    xmlhttp2.send();
 }
 
-//@brief initialise toutes les variables
 function initializeVariable() {
    "use strict";
    base = "http://178.33.251.176/ic-server/";
-	//Ne pas supprimer lien de test en local damien
+   // To use a local or a specific api's server, change thoses lines
    //base = "http://localhost:81/ic-server/"	
    xhr = new XMLHttpRequest();
    divPhrase = "phrase";
    divPicto = "picto";
 }
 
-
-//brief cache un élément de la page
-function hideAddFormPicto()
-{
+function hideAddFormPicto() {
 	document.getElementById('AddFormPicto').className = 'cache';
 }
 
-function showAddFormPicto()
-{
+function showAddFormPicto() {
 	document.getElementById('AddFormPicto').className = 'AddFormPicto';
 }
 
-
-//@brief binde les évenements
 function bindEvents() {
    "use strict";
    addEventForId("back", "click", retourMot);
-   addEventForId("listenee", "click", listen);
+   addEventForId("listenee", "click", readSentence);
    addEventForId("initialize", "click", initializePage);
-   addEventForId("keyboard", "click", showKeyboard);
+   addEventForId("keyboard", "click", showFreeTypingArea);
    addEventForId("showAddFormPicto", "click", showAddFormPicto);
    addEventForId("hideAddFormPicto", "click", hideAddFormPicto);
    addEventForId("info", "click", notImplementedYet);
@@ -437,18 +383,15 @@ function bindEvents() {
    addEventForId("popup", "click", closePhrase);
 }
 
-//@brief Initialise la page
 function initializePage() {
    "use strict";
    hideAddFormPicto();
    bindEvents();
    initializeVariable();
    initializeSID();
-   viderConteneur(divPicto);
-   viderConteneur(divPhrase);
+   childrenRemover(divPicto);
+   childrenRemover(divPhrase);
 }
-
-
 
 // Initialisation complete 
 addEvent(window, "load", initializePage);
