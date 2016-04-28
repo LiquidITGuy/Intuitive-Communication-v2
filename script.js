@@ -8,7 +8,20 @@
 /*global base: true */
 /*global sid: true */
 /*global sessionid: true */
-var xhr, divPhrase, divPicto, a, base, sid, sessionid;
+/*global posX: true */
+/*global posY: true */
+
+var xhr, divPhrase, divPicto, a, base, sid, sessionid, posX, posY;
+
+function initializeVariable() {
+   "use strict";
+   base = "http://178.33.251.176/ic-server/";
+   // To use a local or a specific api's server, change thoses lines
+   //base = "http://localhost:81/ic-server/"	
+   xhr = new XMLHttpRequest();
+   divPhrase = "phrase";
+   divPicto = "picto";
+}
 
 //@brief Initialise l'authentification de l'utilisateur
 function loginFunction() {
@@ -16,6 +29,16 @@ function loginFunction() {
    xhr.onreadystatechange = function () { actualisationAutomatique(this); };
    xhr.open('GET', base + 'light.php?PHPSESSID=' + sessionid + '&sid=' + sid, true);
    xhr.send(null);
+}
+
+function setPosition(position) {
+   "use strict";
+   posX = position.coords.latitude;
+   posY = position.coords.longitude;
+}
+function initializePosition() {
+   "use strict";
+   navigator.geolocation.getCurrentPosition(setPosition);
 }
 
 function isUserLogged() {
@@ -46,6 +69,7 @@ function createSimpleImage(src, alt, onClickFunction) {
 }
 
 function createCanvaForFreeTypedText(text) {
+   "use strict";
    var canvas, ctx, image;
    canvas = document.createElement("canvas");
    canvas.height = 100;
@@ -352,32 +376,12 @@ function initializeSID() {
    xmlhttp2.send();
 }
 
-function initializeVariable() {
-   "use strict";
-   base = "http://178.33.251.176/ic-server/";
-   // To use a local or a specific api's server, change thoses lines
-   //base = "http://localhost:81/ic-server/"	
-   xhr = new XMLHttpRequest();
-   divPhrase = "phrase";
-   divPicto = "picto";
-}
-
-function hideAddFormPicto() {
-	document.getElementById('AddFormPicto').className = 'cache';
-}
-
-function showAddFormPicto() {
-	document.getElementById('AddFormPicto').className = 'AddFormPicto';
-}
-
 function bindEvents() {
    "use strict";
    addEventForId("back", "click", retourMot);
    addEventForId("listenee", "click", readSentence);
    addEventForId("initialize", "click", initializePage);
    addEventForId("keyboard", "click", showFreeTypingArea);
-   addEventForId("showAddFormPicto", "click", showAddFormPicto);
-   addEventForId("hideAddFormPicto", "click", hideAddFormPicto);
    addEventForId("info", "click", notImplementedYet);
    addEventForId("font", "click", closePhrase);
    addEventForId("popup", "click", closePhrase);
@@ -385,10 +389,10 @@ function bindEvents() {
 
 function initializePage() {
    "use strict";
-   hideAddFormPicto();
    bindEvents();
    initializeVariable();
    initializeSID();
+   initializePosition();
    childrenRemover(divPicto);
    childrenRemover(divPhrase);
 }
