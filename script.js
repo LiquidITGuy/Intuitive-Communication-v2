@@ -17,7 +17,7 @@ function initializeVariable() {
    "use strict";
    base = "http://178.33.251.176/ic-server/";
    // To use a local or a specific api's server, change thoses lines
-   //base = "http://localhost:81/ic-server/"	
+   //base = "http://localhost/ic-server/"	
    xhr = new XMLHttpRequest();
    divPhrase = "phrase";
    divPicto = "picto";
