@@ -1,5 +1,5 @@
 body{
-	background-color:#5f7c8a;
+	background-color:#e48f3d;
 	min-width:700px;
 	margin:0;
 }
@@ -20,7 +20,7 @@ body{
 #picto .picto {
 	margin-right:10px;
 	width:100px;
-	background-color:#7696AB;
+	background-color:#e48f3d;
 	cursor:pointer;
 	display:inline-block;
 	vertical-align:middle;
@@ -118,7 +118,7 @@ img{
 	display:block;
 	content:attr(data-ecrit);
 	width:100px;
-	background-color:#445963;
+	background-color:#e45d3d;
 	vertical-align:top;
 	font-size:1.2em;
 	color:#fefefe;
