@@ -10,12 +10,16 @@
 /*global sessionid: true */
 /*global posX: true */
 /*global posY: true */
+/*global version: true */
+/*global lastVersion: true */
+/*global serverVersion: true */
 
-var xhr, divPhrase, divPicto, a, base, sid, sessionid, posX, posY;
+var xhr, divPhrase, divPicto, a, base, sid, sessionid, posX, posY, version, lastVersion, serverVersion;
 
 function initializeVariable() {
    "use strict";
    base = "http://178.33.251.176/ic-server/";
+   version = '1.0';
    // To use a local or a specific api's server, change thoses lines
    //base = "http://localhost/ic-server/"	
    xhr = new XMLHttpRequest();
@@ -172,10 +176,6 @@ function selectionnePicto(o) {
    updateContent(o.dataset.suite, o.dataset.id);
 }
 
-/**
-*@brief Initialise le tableau des pictogrammes
-*@TODO Plein de trucs
-**/
 function initializeImages(tableau) {
    "use strict";
    var  existant, i, conteneur, image, fonction;
@@ -193,6 +193,12 @@ function closePhrase() {
    "use strict";
    var html;
    document.getElementById("font").className = "cache";
+}
+
+function closeInfo() {
+   "use strict";
+   var html;
+   document.getElementById("fontInformatif").className = "cache";
 }
 
 function affiche(phrase) {
@@ -216,7 +222,6 @@ function makeSuite(noMot, images, suites) {
 }
 
 //@brief Initialise le modèle à partir d'un xml chargé (node contenu)
-//@TODO Plein de trucs + reduire la complexité
 function initializeModele(mots) {
    "use strict";
    var i, images, noMot, node, suites, baseTest;
@@ -310,7 +315,7 @@ function readSentence() {
    "use strict";
    var sentence;
    sentence = getSentenceToRead();
-   if (sentence === "" || sentence === null){
+   if (sentence === "" || sentence === null) {
       return false;
    }
    responsiveVoice.speak(sentence);
@@ -345,10 +350,6 @@ function childrenRemover(idDivName) {
    return nbElem;
 }
 
-
-//@brief Initialise la session d'utilisateur de l'application
-//@TODO sécuriser appels distants
-
 function initializeSID() {
 	"use strict";
    var xmlhttp2;
@@ -378,6 +379,10 @@ function initializeSID() {
    xmlhttp2.open('GET', base + 'log.php', true);
    xmlhttp2.send();
 }
+function infos(){
+ conteneur = document.getElementById('fontInformatif');
+   conteneur.className = "visible";  
+}
 
 function bindEvents() {
    "use strict";
@@ -385,9 +390,28 @@ function bindEvents() {
    addEventForId("listenee", "click", readSentence);
    addEventForId("initialize", "click", initializePage);
    addEventForId("keyboard", "click", showFreeTypingArea);
-   addEventForId("info", "click", notImplementedYet);
+   addEventForId("info", "click", infos);
+   addEventForId("fontInformatif", "click", closeInfo);
    addEventForId("font", "click", closePhrase);
    addEventForId("popup", "click", closePhrase);
+}
+
+
+function checkUpdates() {
+   "use strict";
+   var xmlhttp2;
+   xmlhttp2 = new XMLHttpRequest();
+
+   xmlhttp2.onreadystatechange = function () {
+      if (xmlhttp2.readyState === 4 && xmlhttp2.status === 200) {
+         lastVersion = xmlhttp2.responseText;
+         document.getElementById("lastVersion").innerHTML = lastVersion;
+         document.getElementById("version").innerHTML = version;
+      }
+   };
+   xmlhttp2.open('GET', base + 'info.php?p=clientVersion', true);
+   //xmlhttp2.open('GET', base + 'info.php?p=serverList', true);
+   xmlhttp2.send();
 }
 
 function initializePage() {
@@ -398,7 +422,9 @@ function initializePage() {
    initializePosition();
    childrenRemover(divPicto);
    childrenRemover(divPhrase);
+   checkUpdates();
 }
+
 
 // Initialisation complete 
 addEvent(window, "load", initializePage);
