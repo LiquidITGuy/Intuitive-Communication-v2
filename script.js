@@ -102,7 +102,7 @@ function addFreeTypedTextEntry(text) {
 function showFreeTypingArea() {
    "use strict";
    var text = prompt("Entrez la suite de votre phrase", "");
-   if (text !== null) {
+   if (text !== null && text !== "") {
       addFreeTypedTextEntry(" " + text);
    }
 }
