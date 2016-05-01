@@ -310,6 +310,9 @@ function readSentence() {
    "use strict";
    var sentence;
    sentence = getSentenceToRead();
+   if (sentence === "" || sentence === null){
+      return false;
+   }
    responsiveVoice.speak(sentence);
    affiche(sentence);
 }
