@@ -24,6 +24,7 @@ body{
 	cursor:pointer;
 	display:inline-block;
 	vertical-align:middle;
+    overflow-x:auto;
 }
 
 #phrase  img, #picto img{
