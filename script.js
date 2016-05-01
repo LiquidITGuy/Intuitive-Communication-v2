@@ -83,8 +83,8 @@ function createCanvaForFreeTypedText(text) {
    ctx.fillStyle = '#f90';
    ctx.fillRect(0, 0, canvas.width, canvas.height);
    ctx.fillStyle = '#fff';
-   ctx.font = '10px sans-serif';
-   ctx.fillText(text, 10, canvas.height / 2 - 15);
+   ctx.font = '14px sans-serif';
+   ctx.fillText(text, 10, canvas.height / 2 );
    return canvas;
 }
 
