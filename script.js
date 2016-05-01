@@ -42,7 +42,8 @@ function setPosition(position) {
 }
 function initializePosition() {
    "use strict";
-   navigator.geolocation.getCurrentPosition(setPosition);
+   //navigator.geolocation.getCurrentPosition(setPosition);
+   //comment for this version (unused)
 }
 
 function isUserLogged() {
