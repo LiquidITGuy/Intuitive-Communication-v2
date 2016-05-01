@@ -27,6 +27,10 @@ body{
     overflow-x:auto;
 }
 
+#picto>.picto:first-letter{
+   text-transform: capitalize;
+}
+
 #phrase  img, #picto img{
 	width:100px;
 	height:100px;
@@ -104,6 +108,13 @@ img{
 	color:white;
 	font-size:30pt;
 	padding-left:20px;
+   line-height: 1em;
+   text-align: justify;
+   padding: 0 5px;
+}
+
+#popup:first-letter{
+   text-transform: uppercase;
 }
 
 #validation{
@@ -121,7 +132,7 @@ img{
 	width:100px;
 	background-color:#e45d3d;
 	vertical-align:top;
-	font-size:1.2em;
+	font-size:10px;
 	color:#fefefe;
 	padding-top:10px;
 	font-weight: bolder;
@@ -150,7 +161,7 @@ img:hover{
    filter: invert(100%);
 }
 
-#phrase>img{
+#phrase>img[data-id]{
    -webkit-filter: invert(100%);
    -moz-filter: invert(100%);
    -o-filter: invert(100%);
@@ -158,7 +169,7 @@ img:hover{
    filter: invert(100%);
 }
 
-#phrase>img:hover{
+#phrase>img[data-id]:hover{
    -webkit-filter: invert(0%);
    -moz-filter: invert(0%);
    -o-filter: invert(0%);
@@ -177,4 +188,8 @@ img:hover{
    -o-filter: contrast(300%);
    -ms-filter: contrast(300%);
    filter: contrast(300%);
+}
+
+#font{
+ cursor: pointer;  
 }
