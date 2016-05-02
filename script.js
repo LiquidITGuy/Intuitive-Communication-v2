@@ -18,7 +18,7 @@ var xhr, divPhrase, divPicto, a, base, sid, sessionid, posX, posY, version, last
 
 function initializeVariable() {
    "use strict";
-   base = "http://178.33.251.176/ic-server/";
+   base = "http://intuitivecommunication.fr/ic-server/";
    version = '0.9';
    // To use a local or a specific api's server, change thoses lines
    //base = "http://localhost/ic-server/"	
@@ -227,7 +227,7 @@ function makeSuite(noMot, images, suites) {
 function initializeModele(mots) {
    "use strict";
    var i, images, noMot, node, suites, baseTest;
-   baseTest = "http://178.33.251.176/ic-server/";
+   baseTest = "http://intuitivecommunication.fr/ic-server/";
 	//Ne pas supprimer lien de test en local damien
    //baseTest = "http://localhost:81/ic-server/";
 	
