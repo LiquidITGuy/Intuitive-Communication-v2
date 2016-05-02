@@ -19,7 +19,7 @@ var xhr, divPhrase, divPicto, a, base, sid, sessionid, posX, posY, version, last
 function initializeVariable() {
    "use strict";
    base = "http://178.33.251.176/ic-server/";
-   version = '1.0';
+   version = '0.9';
    // To use a local or a specific api's server, change thoses lines
    //base = "http://localhost/ic-server/"	
    xhr = new XMLHttpRequest();
