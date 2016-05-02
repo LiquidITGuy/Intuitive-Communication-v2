@@ -43,7 +43,7 @@ function setPosition(position) {
 function initializePosition() {
    "use strict";
    //navigator.geolocation.getCurrentPosition(setPosition);
-   //comment for this version (unused)
+   //commented for this version (unused)
 }
 
 function isUserLogged() {
@@ -84,7 +84,7 @@ function createCanvaForFreeTypedText(text) {
    ctx.fillRect(0, 0, canvas.width, canvas.height);
    ctx.fillStyle = '#fff';
    ctx.font = '14px sans-serif';
-   ctx.fillText(text, 10, canvas.height / 2 );
+   ctx.fillText(text, 10, canvas.height / 2);
    return canvas;
 }
 
@@ -94,6 +94,7 @@ function createFreeTypedTextImage(text) {
    image = document.createElement("img");
    canva = createCanvaForFreeTypedText(text);
    image.src = canva.toDataURL();
+   image.onclick = retourMot;
    return image;
 }
 
@@ -380,9 +381,11 @@ function initializeSID() {
    xmlhttp2.open('GET', base + 'log.php', true);
    xmlhttp2.send();
 }
-function infos(){
- conteneur = document.getElementById('fontInformatif');
-   conteneur.className = "visible";  
+function infos() {
+   "use strict";
+   var conteneur;
+   conteneur = document.getElementById('fontInformatif');
+   conteneur.className = "visible";
 }
 
 function bindEvents() {
