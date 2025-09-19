@@ -14,17 +14,18 @@
 /*global lastVersion: true */
 /*global serverVersion: true */
 
-var xhr, divPhrase, divPicto, a, base, sid, sessionid, posX, posY, version, lastVersion, serverVersion;
+var xhr, divPhrase, divPicto, a, base, sid, sessionid, posX, posY, version, lastVersion, serverVersion, selectedPerson;
 
 function initializeVariable() {
    "use strict";
-   base = "http://intuitivecommunication.fr/ic-server/";
+   base = "http://localhost:3000/";
    version = '0.9';
    // To use a local or a specific api's server, change thoses lines
-   //base = "http://localhost/ic-server/"	
+   //base = "http://localhost/ic-server/" // Ancien serveur local	
    xhr = new XMLHttpRequest();
    divPhrase = "phrase";
    divPicto = "picto";
+   selectedPerson = "1"; // Par défaut "Je"
 }
 
 //@brief Initialise l'authentification de l'utilisateur
@@ -161,7 +162,7 @@ function updateContent(nextCategories, lastWord) {
     } else {
         //x.innerHTML = "Geolocation is not supported by this browser.";
 */
-   xhr.open('GET', base + 'light.php?cat=' + nextCategories + '&PHPSESSID=' + sessionid + '&sid=' + sid + '&motPrec=' + lastWord + '&pers=' + document.getElementById("phrase").children[0].dataset.id, true);
+   xhr.open('GET', base + 'light.php?cat=' + nextCategories + '&PHPSESSID=' + sessionid + '&sid=' + sid + '&motPrec=' + lastWord + '&pers=' + selectedPerson, true);
 	xhr.send(null);
     //}
 }
@@ -178,17 +179,18 @@ function selectionnePicto(o) {
    updateContent(o.dataset.suite, o.dataset.id);
 }
 
-function initializeImages(tableau) {
+function initializeImages(pictogram) {
    "use strict";
-   var  existant, i, conteneur, image, fonction;
+   var image, fonction;
    fonction = function () { selectionnePicto(this); };
-   image = createFullImage(tableau.image, tableau.id, fonction, divPicto, true);
-   //hotfix a corriger
-   image.dataset.ecrit = tableau.ecriture;
+   image = createFullImage(pictogram.image, pictogram.id, fonction, divPicto, true);
+   
+   // Configurer les données du pictogramme
+   image.dataset.ecrit = pictogram.text;
    image = image.firstChild;
-   image.dataset.id = tableau.id;
-   image.dataset.suite = tableau.suite;
-   image.dataset.ecrit = tableau.ecriture;
+   image.dataset.id = pictogram.id;
+   image.dataset.suite = pictogram.suites.join(', ');
+   image.dataset.ecrit = pictogram.text;
 }
 
 function closePhrase() {
@@ -213,56 +215,23 @@ function affiche(phrase) {
 
 }
 
-function makeSuite(noMot, images, suites) {
-   "use strict";
-   var i;
-   for (i = 0; i < suites.length; i++) {
-      if (suites[i].attributes !== null) {
-         images[noMot].suite += ", " + suites[i].firstChild.nodeValue;
-      }
-   }
-}
 
-//@brief Initialise le modèle à partir d'un xml chargé (node contenu)
-function initializeModele(mots) {
-   "use strict";
-   var i, images, noMot, node, suites, baseTest;
-   baseTest = "http://intuitivecommunication.fr/ic-server/";
-	//Ne pas supprimer lien de test en local damien
-   //baseTest = "http://localhost:81/ic-server/";
-	
-   images = [];
-   noMot = 0;
-   for (i = 0; i < mots.childNodes.length; i++) {
-      node = mots.childNodes[i];
-      if (node.nodeName !== "#text" && node.attributes !== null) {
-         images[noMot] = [];
-         images[noMot].id = node.getElementsByTagName('i')[0].firstChild.nodeValue;
-         images[noMot].image = baseTest + "img/" + node.getElementsByTagName('im')[0].firstChild.nodeValue + ".png";
-         images[noMot].nom = node.getElementsByTagName('n')[0].firstChild.nodeValue;
-         images[noMot].ecriture = node.getElementsByTagName('e')[0].firstChild.nodeValue;
-         images[noMot].suite = '0';
-
-         suites = node.getElementsByTagName('s');
-         makeSuite(noMot, images, suites);
-         noMot++;
-      }
-   }
-   return images;
-}
 
 
 function actualisationAutomatique(xhr) {
    "use strict";
 
-   var XML, i, images, mots, conteneur;
+   var data, i, images;
    if (xhr.readyState === 4 && (xhr.status === 200 || xhr.status === 0)) {
-      images = [];
-      XML = xhr.responseXML;
-      mots = XML.getElementsByTagName('c')[0];
-      images = initializeModele(mots);
-      for (i = 0; i < images.length; i++) {
-         initializeImages(images[i]);
+      try {
+         data = JSON.parse(xhr.responseText);
+         images = data.pictograms || [];
+         
+         for (i = 0; i < images.length; i++) {
+            initializeImages(images[i]);
+         }
+      } catch (e) {
+         console.error('Erreur lors du parsing JSON:', e);
       }
    }
 }
@@ -301,9 +270,10 @@ function getAddedText() {
 }
 
 function getSentenceToRead() {
-   "use strict";
    var sentence, i, nbElem, listO;
    sentence = "";
+   const begin = document.querySelector('.person-btn.active');
+   sentence += begin.innerText + " ";
    listO = document.getElementById(divPhrase).children;
    nbElem = listO.length;
    for (i = 0; i < nbElem; i++) {
@@ -398,6 +368,9 @@ function bindEvents() {
    addEventForId("fontInformatif", "click", closeInfo);
    addEventForId("font", "click", closePhrase);
    addEventForId("popup", "click", closePhrase);
+   
+   // Ajouter les événements pour les boutons de personne
+   bindPersonEvents();
 }
 
 
@@ -429,6 +402,50 @@ function initializePage() {
    checkUpdates();
 }
 
+
+// Fonctions pour la gestion des personnes
+function bindPersonEvents() {
+   "use strict";
+   var personButtons, i;
+   personButtons = document.querySelectorAll('.person-btn');
+   
+   for (i = 0; i < personButtons.length; i++) {
+      (function(button) {
+         addEvent(button, 'click', function() {
+            selectPerson(button.dataset.pers);
+         });
+      })(personButtons[i]);
+   }
+}
+
+function selectPerson(person) {
+   "use strict";
+   var personButtons, i;
+   
+   // Mettre à jour la personne sélectionnée
+   selectedPerson = person;
+   
+   // Mettre à jour l'interface
+   personButtons = document.querySelectorAll('.person-btn');
+   for (i = 0; i < personButtons.length; i++) {
+      personButtons[i].classList.remove('active');
+   }
+   document.getElementById('pers' + person).classList.add('active');
+   
+   // Nettoyer les pictogrammes avant de recharger
+   childrenRemover(divPicto);
+   
+   // Recharger les pictogrammes avec la nouvelle personne
+   if (document.getElementById("phrase").children.length > 0) {
+      var lastImage = document.getElementById("phrase").lastChild;
+      if (lastImage && lastImage.dataset && lastImage.dataset.suite) {
+         updateContent(lastImage.dataset.suite, lastImage.dataset.id);
+      }
+   } else {
+      // Si pas de phrase en cours, recharger la catégorie d'accueil
+      updateContent('0', '');
+   }
+}
 
 // Initialisation complete 
 addEvent(window, "load", initializePage);

@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aperçu des Pictogrammes - IC Interface</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background: #f5f5f5;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 40px;
+        }
+        
+        .category {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .category h2 {
+            color: #4A90E2;
+            border-bottom: 2px solid #4A90E2;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .pictograms-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 15px;
+        }
+        
+        .pictogram {
+            text-align: center;
+            background: #fafafa;
+            border-radius: 8px;
+            padding: 15px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        
+        .pictogram:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+        }
+        
+        .pictogram img {
+            width: 80px;
+            height: 80px;
+            border-radius: 5px;
+            margin-bottom: 10px;
+        }
+        
+        .pictogram .name {
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 5px;
+        }
+        
+        .pictogram .text {
+            font-size: 12px;
+            color: #666;
+            font-style: italic;
+        }
+        
+        .stats {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        
+        .stats h3 {
+            color: #4A90E2;
+            margin-bottom: 15px;
+        }
+        
+        .stat-item {
+            display: inline-block;
+            margin: 0 20px;
+            padding: 10px;
+            background: #f8f9fa;
+            border-radius: 5px;
+            min-width: 100px;
+        }
+        
+        .stat-number {
+            font-size: 24px;
+            font-weight: bold;
+            color: #4A90E2;
+        }
+        
+        .stat-label {
+            font-size: 12px;
+            color: #666;
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎨 Aperçu des Pictogrammes IC Interface</h1>
+        
+        <div class="stats">
+            <h3>Statistiques</h3>
+            <div class="stat-item">
+                <div class="stat-number" id="total-pictograms">-</div>
+                <div class="stat-label">Pictogrammes</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" id="total-categories">-</div>
+                <div class="stat-label">Catégories</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" id="server-status">🔄</div>
+                <div class="stat-label">Serveur API</div>
+            </div>
+        </div>
+        
+        <div id="categories-container">
+            <!-- Les catégories seront injectées ici -->
+        </div>
+    </div>
+
+    <script>
+        // Couleurs par catégorie
+        const categoryColors = {
+            '0': '#4A90E2',   // Bleu - Pronoms
+            '10': '#7ED321',  // Vert - Actions
+            '20': '#F5A623',  // Orange - Émotions
+            '30': '#D0021B',  // Rouge - Besoins
+            '40': '#9013FE',  // Violet - Nourriture
+            '50': '#50E3C2',  // Turquoise - Objets
+            '60': '#B8E986',  // Vert clair - Jeux
+            '70': '#4A4A4A',  // Gris - Lieux
+            '80': '#BD10E0'   // Magenta - Corps
+        };
+
+        const categoryNames = {
+            '0': 'Accueil (Pronoms)',
+            '10': 'Actions',
+            '20': 'Émotions',
+            '30': 'Besoins',
+            '40': 'Nourriture',
+            '50': 'Objets',
+            '60': 'Jeux et Loisirs',
+            '70': 'Lieux',
+            '80': 'Corps'
+        };
+
+        async function loadPictograms() {
+            try {
+                // Créer une session
+                const sessionResponse = await fetch('/log.php');
+                const sessionId = await sessionResponse.text();
+                
+                // Créer un utilisateur
+                const userResponse = await fetch('/log2.php');
+                const userId = await userResponse.text();
+                
+                document.getElementById('server-status').textContent = '✅';
+                
+                const container = document.getElementById('categories-container');
+                let totalPictograms = 0;
+                let totalCategories = 0;
+                
+                // Charger chaque catégorie
+                for (const categoryId of Object.keys(categoryNames)) {
+                    try {
+                        const response = await fetch(`/light.php?PHPSESSID=${sessionId}&sid=${userId}&cat=${categoryId}`);
+                        const data = await response.json();
+                        
+                        if (data.pictograms && data.pictograms.length > 0) {
+                            totalCategories++;
+                            totalPictograms += data.pictograms.length;
+                            
+                            const categoryDiv = document.createElement('div');
+                            categoryDiv.className = 'category';
+                            
+                            const color = categoryColors[categoryId] || '#4A90E2';
+                            
+                            categoryDiv.innerHTML = `
+                                <h2 style="color: ${color}; border-color: ${color}">
+                                    ${categoryNames[categoryId]} (${data.pictograms.length} pictogrammes)
+                                </h2>
+                                <div class="pictograms-grid">
+                                    ${data.pictograms.map(pictogram => `
+                                        <div class="pictogram">
+                                            <img src="${pictogram.image}" alt="${pictogram.name}" 
+                                                 onerror="this.style.display='none'">
+                                            <div class="name">${pictogram.name}</div>
+                                            <div class="text">${pictogram.text}</div>
+                                        </div>
+                                    `).join('')}
+                                </div>
+                            `;
+                            
+                            container.appendChild(categoryDiv);
+                        }
+                    } catch (error) {
+                        console.error(`Erreur pour la catégorie ${categoryId}:`, error);
+                    }
+                }
+                
+                // Mettre à jour les statistiques
+                document.getElementById('total-pictograms').textContent = totalPictograms;
+                document.getElementById('total-categories').textContent = totalCategories;
+                
+            } catch (error) {
+                console.error('Erreur lors du chargement:', error);
+                document.getElementById('server-status').textContent = '❌';
+                
+                const container = document.getElementById('categories-container');
+                container.innerHTML = `
+                    <div class="category">
+                        <h2 style="color: #D0021B">Erreur de connexion</h2>
+                        <p>Impossible de se connecter à l'API. Assurez-vous que le serveur est démarré :</p>
+                        <pre style="background: #f5f5f5; padding: 10px; border-radius: 5px;">cd api && npm run dev</pre>
+                    </div>
+                `;
+            }
+        }
+        
+        // Charger les pictogrammes au chargement de la page
+        document.addEventListener('DOMContentLoaded', loadPictograms);
+    </script>
+</body>
+</html>

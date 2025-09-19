@@ -1,0 +1,453 @@
+{
+  "categories": {
+    "0": {
+      "id": "0",
+      "name": "Accueil",
+      "description": "Catégories principales",
+      "pictograms": [
+        {
+          "id": "10",
+          "name": "Actions",
+          "text": " ",
+          "image": "action",
+          "suites": ["10"]
+        },
+        {
+          "id": "20",
+          "name": "Émotions",
+          "text": "",
+          "image": "émotion",
+          "suites": ["20"]
+        },
+        {
+          "id": "30",
+          "name": "Besoins",
+          "text": "",
+          "image": "Besoins",
+          "suites": ["30"]
+        }
+      ]
+    },
+    "10": {
+      "id": "10",
+      "name": "Actions",
+      "description": "Verbes et actions",
+      "pictograms": [
+        {
+          "id": "101",
+          "name": "Manger",
+          "text": "mange",
+          "image": "manger",
+          "suites": ["40"],
+          "conjugations": {
+            "1": "mange",
+            "2": "manges",
+            "3": "mange",
+            "4": "mangeons",
+            "5": "mangez",
+            "6": "mangent"
+          }
+        },
+        {
+          "id": "102",
+          "name": "Boire",
+          "text": "bois",
+          "image": "boire",
+          "suites": ["40"],
+          "conjugations": {
+            "1": "bois",
+            "2": "bois",
+            "3": "boit",
+            "4": "buvons",
+            "5": "buvez",
+            "6": "boivent"
+          }
+        },
+        {
+          "id": "103",
+          "name": "Dormir",
+          "text": "dors",
+          "image": "dormir",
+          "suites": ["0"],
+          "conjugations": {
+            "1": "dors",
+            "2": "dors",
+            "3": "dort",
+            "4": "dormons",
+            "5": "dormez",
+            "6": "dorment"
+          }
+        },
+        {
+          "id": "104",
+          "name": "Jouer",
+          "text": "joue",
+          "image": "jouer",
+          "suites": ["60"],
+          "conjugations": {
+            "1": "joue",
+            "2": "joues",
+            "3": "joue",
+            "4": "jouons",
+            "5": "jouez",
+            "6": "jouent"
+          }
+        },
+        {
+          "id": "105",
+          "name": "Aller",
+          "text": "vais",
+          "image": "aller",
+          "suites": ["70"],
+          "conjugations": {
+            "1": "vais",
+            "2": "vas",
+            "3": "va",
+            "4": "allons",
+            "5": "allez",
+            "6": "vont"
+          }
+        },
+        {
+          "id": "106",
+          "name": "Vouloir",
+          "text": "veux",
+          "image": "vouloir",
+          "suites": ["40", "50", "60"],
+          "conjugations": {
+            "1": "veux",
+            "2": "veux",
+            "3": "veut",
+            "4": "voulons",
+            "5": "voulez",
+            "6": "veulent"
+          }
+        }
+      ]
+    },
+    "20": {
+      "id": "20",
+      "name": "Émotions",
+      "description": "Sentiments et émotions",
+      "pictograms": [
+        {
+          "id": "201",
+          "name": "Content",
+          "text": "suis content",
+          "image": "content",
+          "suites": ["0"],
+          "conjugations": {
+            "1": "suis content",
+            "2": "es content",
+            "3": "est content",
+            "4": "sommes contents",
+            "5": "êtes contents",
+            "6": "sont contents"
+          }
+        },
+        {
+          "id": "202",
+          "name": "Triste",
+          "text": "suis triste",
+          "image": "triste",
+          "suites": ["0"],
+          "conjugations": {
+            "1": "suis triste",
+            "2": "es triste",
+            "3": "est triste",
+            "4": "sommes tristes",
+            "5": "êtes tristes",
+            "6": "sont tristes"
+          }
+        },
+        {
+          "id": "203",
+          "name": "En colère",
+          "text": "suis en colère",
+          "image": "colere",
+          "suites": ["0"],
+          "conjugations": {
+            "1": "suis en colère",
+            "2": "es en colère",
+            "3": "est en colère",
+            "4": "sommes en colère",
+            "5": "êtes en colère",
+            "6": "sont en colère"
+          }
+        },
+        {
+          "id": "204",
+          "name": "Fatigué",
+          "text": "suis fatigué",
+          "image": "fatigue",
+          "suites": ["0"],
+          "conjugations": {
+            "1": "suis fatigué",
+            "2": "es fatigué",
+            "3": "est fatigué",
+            "4": "sommes fatigués",
+            "5": "êtes fatigués",
+            "6": "sont fatigués"
+          }
+        },
+        {
+          "id": "205",
+          "name": "Malade",
+          "text": "suis malade",
+          "image": "malade",
+          "suites": ["0"],
+          "conjugations": {
+            "1": "suis malade",
+            "2": "es malade",
+            "3": "est malade",
+            "4": "sommes malades",
+            "5": "êtes malades",
+            "6": "sont malades"
+          }
+        }
+      ]
+    },
+    "30": {
+      "id": "30",
+      "name": "Besoins",
+      "description": "Besoins et nécessités",
+      "pictograms": [
+        {
+          "id": "301",
+          "name": "Avoir faim",
+          "text": "ai faim",
+          "image": "faim",
+          "suites": ["0"],
+          "conjugations": {
+            "1": "ai faim",
+            "2": "as faim",
+            "3": "a faim",
+            "4": "avons faim",
+            "5": "avez faim",
+            "6": "ont faim"
+          }
+        },
+        {
+          "id": "302",
+          "name": "Avoir soif",
+          "text": "ai soif",
+          "image": "soif",
+          "suites": ["0"],
+          "conjugations": {
+            "1": "ai soif",
+            "2": "as soif",
+            "3": "a soif",
+            "4": "avons soif",
+            "5": "avez soif",
+            "6": "ont soif"
+          }
+        },
+        {
+          "id": "303",
+          "name": "Avoir besoin",
+          "text": "ai besoin",
+          "image": "besoin",
+          "suites": ["40", "50"],
+          "conjugations": {
+            "1": "ai besoin",
+            "2": "as besoin",
+            "3": "a besoin",
+            "4": "avons besoin",
+            "5": "avez besoin",
+            "6": "ont besoin"
+          }
+        },
+        {
+          "id": "304",
+          "name": "Avoir mal",
+          "text": "ai mal",
+          "image": "mal",
+          "suites": ["80"],
+          "conjugations": {
+            "1": "ai mal",
+            "2": "as mal",
+            "3": "a mal",
+            "4": "avons mal",
+            "5": "avez mal",
+            "6": "ont mal"
+          }
+        }
+      ]
+    },
+    "40": {
+      "id": "40",
+      "name": "Nourriture",
+      "description": "Aliments et boissons",
+      "pictograms": [
+        {
+          "id": "401",
+          "name": "Pain",
+          "text": "du pain",
+          "image": "pain",
+          "suites": ["0"]
+        },
+        {
+          "id": "402",
+          "name": "Pomme",
+          "text": "une pomme",
+          "image": "pomme",
+          "suites": ["0"]
+        },
+        {
+          "id": "403",
+          "name": "Eau",
+          "text": "de l'eau",
+          "image": "eau",
+          "suites": ["0"]
+        },
+        {
+          "id": "404",
+          "name": "Lait",
+          "text": "du lait",
+          "image": "lait",
+          "suites": ["0"]
+        },
+        {
+          "id": "405",
+          "name": "Chocolat",
+          "text": "du chocolat",
+          "image": "chocolat",
+          "suites": ["0"]
+        }
+      ]
+    },
+    "50": {
+      "id": "50",
+      "name": "Objets",
+      "description": "Objets du quotidien",
+      "pictograms": [
+        {
+          "id": "501",
+          "name": "Livre",
+          "text": "le livre",
+          "image": "livre",
+          "suites": ["0"]
+        },
+        {
+          "id": "502",
+          "name": "Téléphone",
+          "text": "le téléphone",
+          "image": "telephone",
+          "suites": ["0"]
+        },
+        {
+          "id": "503",
+          "name": "Voiture",
+          "text": "la voiture",
+          "image": "voiture",
+          "suites": ["0"]
+        },
+        {
+          "id": "504",
+          "name": "Maison",
+          "text": "la maison",
+          "image": "maison",
+          "suites": ["0"]
+        }
+      ]
+    },
+    "60": {
+      "id": "60",
+      "name": "Jeux et Loisirs",
+      "description": "Activités ludiques",
+      "pictograms": [
+        {
+          "id": "601",
+          "name": "Ballon",
+          "text": "au ballon",
+          "image": "ballon",
+          "suites": ["0"]
+        },
+        {
+          "id": "602",
+          "name": "Ordinateur",
+          "text": "à l'ordinateur",
+          "image": "ordinateur",
+          "suites": ["0"]
+        },
+        {
+          "id": "603",
+          "name": "Télévision",
+          "text": "la télévision",
+          "image": "television",
+          "suites": ["0"]
+        }
+      ]
+    },
+    "70": {
+      "id": "70",
+      "name": "Lieux",
+      "description": "Endroits et destinations",
+      "pictograms": [
+        {
+          "id": "701",
+          "name": "École",
+          "text": "à l'école",
+          "image": "ecole",
+          "suites": ["0"]
+        },
+        {
+          "id": "702",
+          "name": "Parc",
+          "text": "au parc",
+          "image": "parc",
+          "suites": ["0"]
+        },
+        {
+          "id": "703",
+          "name": "Magasin",
+          "text": "au magasin",
+          "image": "magasin",
+          "suites": ["0"]
+        },
+        {
+          "id": "704",
+          "name": "Toilettes",
+          "text": "aux toilettes",
+          "image": "toilettes",
+          "suites": ["0"]
+        }
+      ]
+    },
+    "80": {
+      "id": "80",
+      "name": "Corps",
+      "description": "Parties du corps",
+      "pictograms": [
+        {
+          "id": "801",
+          "name": "Tête",
+          "text": "à la tête",
+          "image": "tete",
+          "suites": ["0"]
+        },
+        {
+          "id": "802",
+          "name": "Ventre",
+          "text": "au ventre",
+          "image": "ventre",
+          "suites": ["0"]
+        },
+        {
+          "id": "803",
+          "name": "Pied",
+          "text": "au pied",
+          "image": "pied",
+          "suites": ["0"]
+        },
+        {
+          "id": "804",
+          "name": "Main",
+          "text": "à la main",
+          "image": "main",
+          "suites": ["0"]
+        }
+      ]
+    }
+  }
+}

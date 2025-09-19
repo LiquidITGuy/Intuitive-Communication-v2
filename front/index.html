@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+	<head>
+        <title>Intuitive Communication</title>
+		<meta http-equiv="content-type" content="text/html; charset=utf-8">
+		<link rel="stylesheet" type="text/css" href="style.css">
+		<link rel="stylesheet" href="style-add-form.css">
+        <link rel="icon" href="favicon.ico">
+        <script src="script.js"></script>
+        <script src="text-to-speech.js"></script>
+	</head>
+	<body>
+		<div id="personSelector" class="person-selector">
+			<div class="person-buttons">
+				<button id="pers1" class="person-btn active" data-pers="1">Je</button>
+				<button id="pers2" class="person-btn" data-pers="2">Tu</button>
+				<button id="pers3" class="person-btn" data-pers="3">Il/Elle</button>
+				<button id="pers4" class="person-btn" data-pers="4">Nous</button>
+				<button id="pers5" class="person-btn" data-pers="5">Vous</button>
+				<button id="pers6" class="person-btn" data-pers="6">Ils/Elles</button>
+			</div>
+		</div>
+		<div id="picto"></div>
+		<div id="phrase"></div>
+		<nav role="navigation" id="actions">
+			<img id="back" src="img/back.png" alt="back">
+			<img id="listenee" src="img/play.png" alt="listen">
+			<img id="initialize" src="img/refresh.png" alt="initialize">
+			<img id="keyboard" src="img/keyboard.png" alt="keyboard">
+			<img id="info" src="img/info.png" alt="info">
+		</div>
+		<span id="contentOfText"></span>
+	<div class="wrapperOutside">
+		<div class="wrapperInside">
+        <div id="font" class="cache">
+            <div id="popup" class="dialogContent">
+            </div>
+        </div>
+       </div>
+</div>
+        <div id="paramsDiv" class="cache">
+        </div>
+        <div id="keyboardDiv" class="cache">
+        </div>
+
+	<div class="wrapperOutside">
+		<div class="wrapperInside">
+        <div id="fontInformatif" class="cache">
+            <div id="popupInformatif">
+               <div class="dialogContent">
+               <span class="dialogContentTitle">Informations</span>
+               <div class="dialogContentBody">
+               Version de l'application : <span id="version"></span><br>
+               Dernière version : <span id="lastVersion"></span>                  
+               <br>
+                  <a href="http://intuitivecommunication.org/comment-utiliser-lapplication/">Apprendre à utiliser l'application</a>
+                  <br>
+               Code développé par Simon Belbeoch pour <a href="http://intuitivecommunication.org">Intuitive Communication</a><br>
+               sous licence <a href="http://intuitivecommunication.org/glab/#libre">LGPL</a><br>
+               pictograme par <a href="http://sclera.be/fr/picto/copyright">sclera.be</a> sous licence cc BY NC<br>
+               <div>Icons made by <a href="http://www.freepik.com" title="Freepik">Freepik</a> from <a href="http://www.flaticon.com" title="Flaticon">www.flaticon.com</a> is licensed by <a href="http://creativecommons.org/licenses/by/3.0/" title="Creative Commons BY 3.0" target="_blank">CC 3.0 BY</a></div>
+               </div>
+               </div>
+            </div>
+        </div>
+           </div>
+       </div>
+</body>
+
+</html>

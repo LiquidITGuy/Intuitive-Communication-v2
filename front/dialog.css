@@ -1,0 +1,200 @@
+/* Styles pour le dialog natif HTML */
+
+/* Dialog de base */
+.info-dialog {
+    border: none;
+    border-radius: 8px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    padding: 0;
+    width: min(90vw, 600px);
+    max-height: 80vh;
+    overflow: hidden;
+    background: white;
+}
+
+/* Backdrop (arrière-plan) */
+.info-dialog::backdrop {
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(2px);
+}
+
+/* Header du dialog */
+.dialog-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 24px;
+    border-bottom: 1px solid #e0e0e0;
+    background: #f8f9fa;
+}
+
+.dialog-title {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #333;
+}
+
+.dialog-close {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    padding: 4px 8px;
+    border-radius: 4px;
+    color: #666;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.dialog-close:hover {
+    background-color: #e0e0e0;
+    color: #333;
+}
+
+.dialog-close:focus {
+    outline: 2px solid #007bff;
+    outline-offset: 2px;
+}
+
+/* Contenu du dialog */
+.dialog-content {
+    padding: 24px;
+    overflow-y: auto;
+    max-height: calc(80vh - 80px); /* Hauteur moins le header */
+}
+
+/* Informations de version */
+.version-info {
+    margin: 0 0 24px 0;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 8px 16px;
+    align-items: baseline;
+}
+
+.version-info dt {
+    font-weight: 600;
+    color: #555;
+}
+
+.version-info dd {
+    margin: 0;
+    color: #333;
+}
+
+/* Section d'aide */
+.help-section {
+    margin: 24px 0;
+    padding: 16px;
+    background: #f8f9fa;
+    border-radius: 6px;
+    border-left: 4px solid #007bff;
+}
+
+.help-section h3 {
+    margin: 0 0 12px 0;
+    font-size: 1.1rem;
+    color: #333;
+}
+
+.help-section p {
+    margin: 0;
+}
+
+.help-section a {
+    color: #007bff;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.help-section a:hover {
+    text-decoration: underline;
+}
+
+/* Credits */
+.credits {
+    margin-top: 24px;
+    border-top: 1px solid #e0e0e0;
+    padding-top: 24px;
+}
+
+.credit-item {
+    margin-bottom: 20px;
+}
+
+.credit-item:last-child {
+    margin-bottom: 0;
+}
+
+.credit-item h3 {
+    margin: 0 0 8px 0;
+    font-size: 1rem;
+    color: #555;
+    font-weight: 600;
+}
+
+.credit-item p {
+    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: #666;
+}
+
+.credit-item a {
+    color: #007bff;
+    text-decoration: none;
+}
+
+.credit-item a:hover {
+    text-decoration: underline;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .info-dialog {
+        width: 95vw;
+        max-height: 90vh;
+    }
+    
+    .dialog-header {
+        padding: 16px 20px;
+    }
+    
+    .dialog-title {
+        font-size: 1.3rem;
+    }
+    
+    .dialog-content {
+        padding: 20px;
+    }
+    
+    .version-info {
+        grid-template-columns: 1fr;
+        gap: 4px;
+    }
+    
+    .version-info dt {
+        font-weight: 600;
+    }
+    
+    .version-info dd {
+        margin-bottom: 12px;
+        padding-left: 16px;
+    }
+}
+
+/* Animation d'ouverture */
+.info-dialog[open] {
+    animation: dialog-show 0.3s ease-out;
+}
+
+@keyframes dialog-show {
+    from {
+        opacity: 0;
+        transform: scale(0.9) translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
